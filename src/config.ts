@@ -7,6 +7,6 @@ export const SITE: Site = {
     title: "chark1es.dev",
     ogImage: "images/derp.png",
     keywords:
-        "Charles Nguyen, portfolio, software engineer, UC San Diego, ElitAxis, IEEE UCSD, full-stack, Astro, Convex, ChopChop, Aulora",
+        "Charles Nguyen, portfolio, software engineer, UC San Diego, ElitAxis, IEEE UCSD, full-stack, TanStack Start, Convex, ChopChop, Aulora",
     postPerPage: 3,
 };

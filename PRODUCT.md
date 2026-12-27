@@ -8,9 +8,9 @@ web
 
 ## Stack
 
-Existing codebase: Astro 6 (static output), Tailwind CSS v4, React islands
-(`@astrojs/react`), MDX blog, `@blobatar/react` for avatars. Deployment is a
-static build served by Bun/serve behind Coolify.
+TanStack Start (React 19, Vite) prerendered to static files, Tailwind CSS v4,
+Content Collections for Markdown/MDX, `@blobatar/react` for avatars. Deployment
+is the static build served by Bun/serve behind Coolify.
 
 ## Users
 
@@ -41,7 +41,7 @@ optional depth. Everything must read correctly on mobile.
 
 ## Capabilities and Constraints
 
-Static Astro site. Content lives in `src/content` (experiences, projects, blogs)
+Static TanStack Start site. Content lives in `src/content` (experiences, projects, blogs)
 and must be preserved. Static routes: home, work, projects, blog index, blog
 posts, resume PDF, RSS, sitemap, 404. Blobatar is available for deterministic
 avatars. No backend, no fabricated claims, no invented testimonials or metrics.

@@ -1,43 +1,32 @@
 {
-    "extends": "astro/tsconfigs/strict",
     "compilerOptions": {
         "target": "ESNext",
         "module": "ESNext",
-        // Enable node-style module resolution, for things like npm package imports.
         "moduleResolution": "bundler",
-        // Enable JSON imports.
-        "resolveJsonModule": true,
-        // Enable stricter transpilation for better output.
-        "isolatedModules": true,
-        // Astro will directly run your TypeScript code, no transpilation needed.
-        "noEmit": true,
-        // Enable strict type checking.
-        "strict": true,
-        // Report errors for fallthrough cases in switch statements
-        "noFallthroughCasesInSwitch": true,
-        // Force functions designed to override their parent class to be specified as `override`.
-        "noImplicitOverride": true,
-        // Force functions to specify that they can return `undefined` if some code path does not return a value.
-        "noImplicitReturns": true,
-        // Report an error when a variable is declared but never used.
-        "noUnusedLocals": true,
-        // Report an error when a parameter is declared but never used.
-        "noUnusedParameters": true,
-        // Force the usage of the indexed syntax to access fields declared using an index signature.
-        "noUncheckedIndexedAccess": true,
-        // Force import casing to match file name casing on the disk.
-        "forceConsistentCasingInFileNames": true,
-        "allowJs": true,
-        "strictNullChecks": true,
-        "allowImportingTsExtensions": true,
-        "baseUrl": ".",
-        "paths": {
-            "@/*": ["src/*"],
-            "@config": ["src/config.ts"]
-        },
+        "lib": ["ESNext", "DOM", "DOM.Iterable"],
+        "types": ["vite/client", "node"],
         "jsx": "react-jsx",
-        "jsxImportSource": "react"
+        "resolveJsonModule": true,
+        "isolatedModules": true,
+        "noEmit": true,
+        "allowImportingTsExtensions": true,
+        "skipLibCheck": true,
+        "strict": true,
+        "noFallthroughCasesInSwitch": true,
+        "noImplicitOverride": true,
+        "noImplicitReturns": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "noUncheckedIndexedAccess": true,
+        "forceConsistentCasingInFileNames": true,
+        // TanStack Start: verbatimModuleSyntax can leak server code into the
+        // client bundle, so it stays off.
+        "verbatimModuleSyntax": false,
+        "paths": {
+            "@/*": ["./src/*"],
+            "content-collections": ["./.content-collections/generated"]
+        }
     },
-    "include": [".astro/types.d.ts", "src/**/*"],
+    "include": ["src", "plugins", "*.ts"],
     "exclude": ["node_modules", "dist"]
 }
