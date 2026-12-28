@@ -12,7 +12,7 @@ WORKDIR /app
 
 RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
 
-COPY --from=base /app/dist ./dist
+COPY --from=base /app/dist/client ./dist/client
 COPY --from=base /app/package.json ./
 COPY --from=base /app/node_modules ./node_modules
 

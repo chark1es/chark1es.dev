@@ -65,18 +65,17 @@ the face.
 | Résumé                             | capsule                  | pink   |
 | Employers, smaller projects, posts | from `creatureFor(name)` |        |
 
-## Behaviour (React islands in `src/components/react`)
+## Behaviour (`src/components`)
 
 - `Cast.tsx`, the home stage. The hero follows the pointer, wears a different
   mood while a friend is hovered or focused, answers pokes with a rotating line,
   does a small unprompted mood every 6–11 s, falls asleep after 30 s idle and
   wakes startled.
 - `Mascot.tsx`, a single creature for the inner pages: gaze, hover mood, poke.
-- `Blobatar.astro` renders static ones (header mark, sleeping background giants).
+- `StaticBlobatar.tsx` renders static ones (header mark, sleeping background giants).
 
-Pages are plain full loads (no client router). The router was swapping pages
-in place and left the home stage in a stale state after navigating back; a full
-load always starts from a clean hero.
+Links between pages are client-side (TanStack Router). The home stage unmounts
+when you leave, so coming back always starts from a clean hero.
 
 ## Layout
 
